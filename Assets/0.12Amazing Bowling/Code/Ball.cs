@@ -1,7 +1,12 @@
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.UIElements;
 
 public class Ball : MonoBehaviour
 {
+    public LayerMask whatIsprop;
+
     public ParticleSystem explosionParticle;
 
     public AudioSource explosionAudio;
@@ -26,6 +31,23 @@ public class Ball : MonoBehaviour
 
     private void OnTriggerEnter(Collider other) 
     {
+        Collider[] colliders = Physics.OverlapSphere(transform.position, explosionRadius, whatIsprop);
+        //현제 게임오브젝트로부터 explosionRadius반지름만큼의 떨어진 모든 layer가 prop인
+        //collider들을 가져오겠다.
+
+        for(int i = 0; i < colliders.Length; i++)
+        {
+            Rigidbody targetRigbody = colliders[i].GetComponent<Rigidbody>();
+
+            targetRigbody.AddExplosionForce(explosionForce, transform.position, explosionRadius);
+
+            Prop targetProp = colliders[i].GetComponent<Prop>();
+
+            float damage = CalculateDamage(colliders[i].transform.position);
+
+            targetProp.Takedamage(damage);
+        }
+
         explosionParticle.transform.parent = null;
         //부모에서 벗어나기
 
@@ -35,5 +57,23 @@ public class Ball : MonoBehaviour
         Destroy(explosionParticle.gameObject, explosionParticle.main.duration);
         Destroy(gameObject);
         
+    }
+
+
+    private float CalculateDamage(Vector3 targetPosition)
+    {
+        Vector3 explosionToTarget = targetPosition - transform.position;
+        
+        float distance = explosionToTarget.magnitude;
+
+        float edgeToCenterDistance = explosionRadius - distance;
+
+        float percentage = edgeToCenterDistance / explosionRadius;
+
+        float damage = maxDamage * percentage;
+
+        damage = Mathf.Max(0, damage);
+
+        return damage;
     }
 }

@@ -154,6 +154,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cc7c838a8437984b864423cfdf6c24d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ball
+  whatIsprop:
+    serializedVersion: 2
+    m_Bits: 64
+  explosionParticle: {fileID: 3795316642933300531}
+  explosionAudio: {fileID: 9083703164551057925}
+  maxDamage: 100
+  explosionForce: 1000
+  lifeTime: 10
+  explosionRadius: 20
 --- !u!1001 &2418998779692199131
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -218,5 +227,15 @@ PrefabInstance:
 --- !u!4 &2007588070373280822 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4201401211229921517, guid: f775db66c5286a74998b1709eb7622e0, type: 3}
+  m_PrefabInstance: {fileID: 2418998779692199131}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &3795316642933300531 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 1529445903000334824, guid: f775db66c5286a74998b1709eb7622e0, type: 3}
+  m_PrefabInstance: {fileID: 2418998779692199131}
+  m_PrefabAsset: {fileID: 0}
+--- !u!82 &9083703164551057925 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 6889884506333937374, guid: f775db66c5286a74998b1709eb7622e0, type: 3}
   m_PrefabInstance: {fileID: 2418998779692199131}
   m_PrefabAsset: {fileID: 0}
